@@ -25,6 +25,12 @@ class NotificationService {
   static final FlutterLocalNotificationsPlugin _localNotif =
   FlutterLocalNotificationsPlugin();
 
+  static final StreamController<RemoteMessage> _foregroundController =
+  StreamController<RemoteMessage>.broadcast();
+
+  static Stream<RemoteMessage> get onForegroundMessage =>
+      _foregroundController.stream;
+
   static const AndroidNotificationChannel _channel = AndroidNotificationChannel(
     'high_importance_channel',
     'Notifikasi Penting',
