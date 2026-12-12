@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:tryfirebase/firebase_options.dart';
 import 'package:tryfirebase/screens/notification_detail_screen.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:tryfirebase/api/api_service.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 

@@ -49,9 +49,8 @@ class AuthWrapper extends StatelessWidget {
           );
         }
         if (snapshot.hasData) {
-          // [Materi 9] Dashboard baru yang terhubung ke backend API
           return DashboardScreen(
-            key: ValueKey(snapshot.data!.uid), // ganti akun → layar baru
+            key: ValueKey(snapshot.data!.uid),
             user: snapshot.data!,
           );
         }
