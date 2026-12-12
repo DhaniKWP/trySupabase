@@ -28,6 +28,15 @@ class NotificationService {
   static final StreamController<RemoteMessage> _foregroundController =
   StreamController<RemoteMessage>.broadcast();
 
+  static Future<String?> getToken() async {
+    try {
+      return await _messaging.getToken();
+    } catch (e) {
+      debugPrint('[FCM] Gagal mengambil token: $e');
+      return null;
+    }
+  }
+
   static Stream<RemoteMessage> get onForegroundMessage =>
       _foregroundController.stream;
 
