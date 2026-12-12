@@ -112,6 +112,7 @@ class NotificationService {
 
   static Future<void> _showForegroundNotification(RemoteMessage message) async {
     debugPrint('[FCM] Pesan FOREGROUND: ${message.notification?.title}');
+    _foregroundController.add(message);
     final notification = message.notification;
     if (notification == null) return;
 
