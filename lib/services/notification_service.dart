@@ -76,8 +76,16 @@ class NotificationService {
     } catch (e) {
       debugPrint('[FCM] Gagal mengambil token: $e');
     }
-    _messaging.onTokenRefresh.listen((newToken) {
+    _messaging.onTokenRefresh.listen((newToken) async {
       debugPrint('[FCM] TOKEN BARU: $newToken');
+
+      if (FirebaseAuth.instance.currentUser != null) {
+        try {
+          await ApiService.registerDevice(newToken);
+        } on ApiException catch (e) {
+          debugPrint('[API] Gagal memperbarui token: $e');
+        }
+      }
     });
 
     await _messaging.subscribeToTopic('kelas');
