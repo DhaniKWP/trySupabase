@@ -9,7 +9,7 @@ import 'package:tryfirebase/services/notification_service.dart';
 import 'package:tryfirebase/utils/chat_format.dart';
 import 'package:tryfirebase/widgets/chat_background.dart';
 import 'package:tryfirebase/widgets/chat_widgets.dart';
-import 'package:tryfirebase/url_launcher.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// [Materi 10] Ruang chat (seperti layar percakapan WhatsApp).
 ///
