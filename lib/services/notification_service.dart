@@ -9,6 +9,7 @@ import 'package:tryfirebase/firebase_options.dart';
 import 'package:tryfirebase/screens/notification_detail_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:tryfirebase/api/api_service.dart';
+import 'package:tryfirebase/screens/chat_room_screen.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
@@ -117,8 +118,14 @@ class NotificationService {
     final notification = message.notification;
     if (notification == null) return;
 
+    final isChat = message.data['type'] == 'chat';
+    if (isChat && message.data['chat_id'] == '${ChatRoomScreen.activeChatId}') return;
+
+
     await _localNotif.show(
-      id: notification.hashCode,
+      id: isChat
+          ? 100000 + (int.tryParse('${message.data['chat_id']}') ?? 0)
+          : notification.hashCode,
       title: notification.title,
       body: notification.body,
       notificationDetails: NotificationDetails(
@@ -143,13 +150,23 @@ class NotificationService {
     };
   }
 
+  /// Buka halaman detail notifikasi.
+  /// [Materi 10] Notifikasi chat (type = "chat") membuka RUANG CHAT.
   static void _openDetail(Map<String, dynamic> data) {
     void push() {
-      navigatorKey.currentState?.push(
-        MaterialPageRoute(
-          builder: (_) => NotificationDetailScreen(data: data),
-        ),
-      );
+      final Widget page;
+      if (data['type'] == 'chat') {
+        final chatId = int.parse('${data['chat_id']}');
+        if (ChatRoomScreen.activeChatId == chatId) return; // sudah terbuka
+        page = ChatRoomScreen(
+          chatId: chatId,
+          title: '${data['chat_title'] ?? data['title']}',
+          avatarSeed: int.tryParse('${data['sender_id']}') ?? chatId,
+        );
+      } else {
+        page = NotificationDetailScreen(data: data);
+      }
+      navigatorKey.currentState?.push(MaterialPageRoute(builder: (_) => page));
     }
 
     if (navigatorKey.currentState != null) {
