@@ -40,6 +40,10 @@ dependencies:
   flutter_local_notifications: ^23.0.4
   http: ^1.6.0
   url_launcher: ^6.3.3
+  geolocator: ^14.0.1 # [Materi 12] posisi GPS + izin lokasi
+  flutter_map: ^8.4.0 # [Materi 12] peta OpenStreetMap (tanpa API key)
+  latlong2: ^0.10.1 # [Materi 12] tipe LatLng untuk flutter_map
+  geocoding: ^5.1.0 # [Materi 12] koordinat → nama jalan
 dev_dependencies:
   flutter_test:
     sdk: flutter
